@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────────────── */
+:root {
+  --cream:        #F8F5F0;
+  --soft-white:   #FDFCFB;
+  --muted-blue:   #C8D9E8;
+  --muted-green:  #C5D9C2;
+  --dusty-rose:   #E8D5CC;
+  --accent-blue:  #7AAFC8;
+  --accent-green: #7BAA78;
+  --accent-peach: #D4917A;
+  --text-dark:    #2C2926;
+  --text-mid:     #6B6460;
+  --text-light:   #A09890;
+  --card-bg:      rgba(253, 252, 251, 0.85);
+  --border:       rgba(180, 170, 160, 0.22);
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  /* Prevent overscroll bounce on iOS */
+  overscroll-behavior: none;
+}
+
+/* ─── PWA safe-area support (iPhone notch / home bar) ─── */
+body {
+  padding-top:    env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ─── Hide scrollbar everywhere ─────────────────────────── */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar { display: none; }
+
+/* ─── Glass card utility ─────────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply rounded-3xl border backdrop-blur-sm;
+    background: var(--card-bg);
+    border-color: var(--border);
+  }
+
+  .pill-btn {
+    @apply w-full rounded-full py-4 text-sm font-medium transition-all active:scale-95;
+    background: var(--text-dark);
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+
+  .pill-btn-outline {
+    @apply w-full rounded-full py-4 text-sm font-normal transition-all active:scale-95;
+    background: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+  }
+
+  .soft-input {
+    @apply w-full rounded-2xl px-4 py-3 text-sm outline-none transition-all;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .soft-input:focus {
+    border-color: var(--accent-blue);
+  }
+
+  .chip {
+    @apply rounded-full px-4 py-2 text-xs cursor-pointer transition-all;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-mid);
+  }
+
+  .chip.selected {
+    background: var(--text-dark);
+    color: var(--cream);
+    border-color: var(--text-dark);
+  }
+
+  .section-label {
+    @apply text-xs tracking-widest uppercase mb-3;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+}
